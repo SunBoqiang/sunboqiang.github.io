@@ -223,74 +223,23 @@
       border: 1px solid var(--border-color);
     }
 
-    /* 右侧视觉占位卡片 (4:3 比例) */
+    /* 右侧图片展示卡片 (4:3 比例) */
     .visual-card {
       position: relative;
       aspect-ratio: 4 / 3;
       width: 100%;
       border-radius: 20px;
       overflow: hidden;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      background: var(--bg-subtle);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px;
-      color: #f8fafc;
     }
 
-    /* 细腻的工程网格纹理 */
-    .visual-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-    }
-
-    /* 如果日后想放真实照片，只需在 HTML 里取消 <img> 注释，它会平滑铺满此容器 */
     .visual-card img {
-      position: absolute;
-      inset: 0;
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 2;
-    }
-
-    .visual-top {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(248, 250, 252, 0.75);
-    }
-
-    .visual-svg-wrap {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      my-auto: 0;
-    }
-
-    .visual-bottom {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      font-size: 0.78rem;
-      color: rgba(248, 250, 252, 0.8);
     }
 
     /* ==================== 4. 研究业绩板块 (Publications) ==================== */
@@ -425,28 +374,12 @@
 
     /* ==================== 5. 页脚 (Footer) ==================== */
     .footer {
+      margin-top: 40px;
+      padding: 32px 20px;
       border-top: 1px solid var(--border-color);
-      padding: 28px 0 40px;
+      text-align: center;
       color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .back-top {
-      color: var(--text-secondary);
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .back-top:hover {
-      color: var(--accent);
+      font-size: 0.9rem;
     }
 
     /* ==================== 6. 响应式适配 (移动端/平板) ==================== */
@@ -504,11 +437,6 @@
       <div class="nav-links">
         <a href="#about" class="nav-link">About me</a>
         <a href="#publications" class="nav-link">Publications</a>
-        <!-- 
-          【计时器链接说明】
-          默认指向同目录下的 ./timer.html。
-          如果你的计时器在独立仓库或不同路径，请直接修改下方的 href 属性。
-        -->
         <a href="https://sunboqiang.github.io/FlyfocOS/" class="nav-timer-btn" title="打开仿FBW320的EFB风格计时器">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
@@ -522,7 +450,7 @@
 
   <main class="container">
 
-    <!-- ==================== Hero 首屏：关于我 + 视觉占位 ==================== -->
+    <!-- ==================== Hero 首屏：关于我 + 封面图 ==================== -->
     <section id="about" class="hero">
       <div class="hero-grid">
         <!-- 左侧文字区 -->
@@ -538,7 +466,7 @@
           </h1>
 
           <p class="hero-bio">
-            An old Chinese Phd candidate working in Japan, focus on power system analysis and its dynamics.
+            A Chinese Ph.D. candidate in Japan, focusing on power system stability analysis and its underlying dynamics.
           </p>
 
           <div class="tag-list">
@@ -549,44 +477,9 @@
           </div>
         </div>
 
-        <!-- 右侧抽象几何/电力波形视觉占位卡片 -->
-        <!-- <div class="visual-card" role="img" aria-label="Power System Dynamics & Flight Abstract Visual">
-          <!-- 
-            【图片替换提示】
-            日后如果你有想展示的照片（如风景照、驾驶视角、模拟飞行截图或个人近照），
-            只需取消下方 <img> 标签的注释并填入图片路径，即可自动覆盖当前抽象背景：
-            <img src="./images/cover.jpg" alt="Boqiang Sun">
-          -->
-          
-          <div class="visual-top">
-            <span>TOKYO · SCIENCE</span>
-            <span>GRID &amp; DYNAMICS</span>
-          </div>
-
-          <!-- 极简电力系统正弦同步波形 + 航迹矢量装饰 SVG -->
-          <div class="visual-svg-wrap">
-            <svg width="100%" height="110" viewBox="0 0 320 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- 基准轴 -->
-              <line x1="16" y1="55" x2="304" y2="55" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 4" />
-              <!-- 阻尼振荡/系统动态波形 -->
-              <path d="M16 55 C 45 10, 75 10, 104 55 C 133 100, 163 100, 192 55 C 216 20, 240 20, 264 55 C 280 78, 292 78, 304 55" 
-                    stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M16 55 C 50 92, 85 92, 120 55 C 155 18, 190 18, 225 55 C 252 82, 278 82, 304 55" 
-                    stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
-              <!-- 节点圆点 -->
-              <circle cx="104" cy="55" r="4" fill="#ffffff" />
-              <circle cx="192" cy="55" r="4" fill="#38bdf8" />
-              <circle cx="264" cy="55" r="3.5" fill="#ffffff" />
-            </svg>
-          </div>
-
-          <div class="visual-bottom">
-            <span>Energy Function &amp; Convexity</span>
-            <span>50 / 60 Hz</span>
-          </div> -->
-          
+        <!-- 右侧封面图片展示卡片 (4:3 比例) -->
+        <div class="visual-card">
           <img src="./cover.jpg" alt="Boqiang Sun">
-        
         </div>
       </div>
     </section>
@@ -721,14 +614,14 @@
   </main>
 
   <!-- ==================== 页脚 ==================== -->
-  <footer style="margin-top: 64px; padding: 32px 20px; border-top: 1px solid #e2e8f0; text-align: center; color: #64748b; font-size: 0.9rem;">
-  <p style="margin: 0 0 8px 0;">
-    <strong>Contact:</strong> sunbq0930 [at] gmail.com
-  </p>
-  <p style="margin: 0; font-size: 0.8rem;">
-    © 2026 Boqiang Sun (孫 博強) · Institute of Science Tokyo
-  </p>
-</footer>
+  <footer class="footer">
+    <p style="margin: 0 0 8px 0;">
+      <strong>Contact:</strong> sunbq0930 [at] gmail.com
+    </p>
+    <p style="margin: 0; font-size: 0.8rem;">
+      © 2026 Boqiang Sun (孫 博強) · Institute of Science Tokyo
+    </p>
+  </footer>
 
 </body>
 </html>
