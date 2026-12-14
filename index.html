@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>孫 博強 / Boqiang SUN · Institute of Science Tokyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==================== 1. 基础变量与重置 ==================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --border-color: #e2e8f0;
+      --nav-bg: rgba(255, 255, 255, 0.85);
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0b1120;
+        --bg-surface: #111827;
+        --bg-subtle: #1e293b;
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(30, 58, 138, 0.35);
+        --accent-border: rgba(96, 165, 250, 0.3);
+        --border-color: #1e293b;
+        --nav-bg: rgba(11, 17, 32, 0.85);
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px; /* 防止导航栏遮挡锚点标题 */
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== 2. 顶部固定导航栏 (Sticky Navbar) ==================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-brand span {
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .nav-timer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-timer-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==================== 3. Hero 首屏视觉区 ==================== */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge-uni {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero-title .en-name {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* 右侧视觉占位卡片 (4:3 比例) */
+    .visual-card {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      color: #f8fafc;
+    }
+
+    /* 细腻的工程网格纹理 */
+    .visual-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    /* 如果日后想放真实照片，只需在 HTML 里取消 <img> 注释，它会平滑铺满此容器 */
+    .visual-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .visual-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.75);
+    }
+
+    .visual-svg-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      my-auto: 0;
+    }
+
+    .visual-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 0.78rem;
+      color: rgba(248, 250, 252, 0.8);
+    }
+
+    /* ==================== 4. 研究业绩板块 (Publications) ==================== */
+    .section {
+      padding: 40px 0 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .pub-category {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pub-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pub-cat-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pub-cat-en {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pub-group-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      margin: 18px 0 12px;
+      display: inline-block;
+    }
+
+    .pub-group-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .pub-list {
+      list-style: none;
+      counter-reset: pub-counter;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pub-item {
+      counter-increment: pub-counter;
+      position: relative;
+      padding-left: 34px;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    .pub-item::before {
+      content: "[" counter(pub-counter) "]";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pub-item strong {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--accent-border);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+    }
+
+    .pub-venue {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .pub-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      vertical-align: baseline;
+    }
+
+    .pub-badge.status {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* ==================== 5. 页脚 (Footer) ==================== */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .back-top {
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .back-top:hover {
+      color: var(--accent);
+    }
+
+    /* ==================== 6. 响应式适配 (移动端/平板) ==================== */
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero {
+        padding: 40px 0 36px;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .visual-card {
+        max-width: 480px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-brand span {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-link {
+        font-size: 0.84rem;
+      }
+
+      .pub-category {
+        padding: 20px 18px;
+      }
+
+      .pub-item {
+        padding-left: 30px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- ==================== 顶部固定导航栏 ==================== -->
+  <nav class="navbar" aria-label="主导航">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        Boqiang Sun <span>/ 孫 博強</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about" class="nav-link">关于我</a>
+        <a href="#publications" class="nav-link">研究业绩</a>
+        <!-- 
+          【计时器链接说明】
+          默认指向同目录下的 ./timer.html。
+          如果你的计时器在独立仓库或不同路径，请直接修改下方的 href 属性。
+        -->
+        <a href="./timer.html" class="nav-timer-btn" title="打开极简专注计时器">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+          计时器
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== Hero 首屏：关于我 + 视觉占位 ==================== -->
+    <section id="about" class="hero">
+      <div class="hero-grid">
+        <!-- 左侧文字区 -->
+        <div>
+          <div class="badge-uni">
+            <span class="badge-dot"></span>
+            Ph.D. Candidate · Institute of Science Tokyo
+          </div>
+
+          <h1 class="hero-title">
+            孫 博強
+            <span class="en-name">Boqiang Sun</span>
+          </h1>
+
+          <p class="hero-bio">
+            一个在东京科学大学的大龄在读电力系统博士，研究专注于电力系统的稳定性分析以及其背后的动态机理。除此之外，喜欢旅游，开车和模拟飞行。
+          </p>
+
+          <div class="tag-list">
+            <span class="tag-pill">⚡ Power System Stability</span>
+            <span class="tag-pill">📐 Dynamic Mechanism</span>
+            <span class="tag-pill">🚗 Road Trip</span>
+            <span class="tag-pill">✈️ Flight Simulation</span>
+          </div>
+        </div>
+
+        <!-- 右侧抽象几何/电力波形视觉占位卡片 -->
+        <div class="visual-card" role="img" aria-label="Power System Dynamics & Flight Abstract Visual">
+          <!-- 
+            【图片替换提示】
+            日后如果你有想展示的照片（如风景照、驾驶视角、模拟飞行截图或个人近照），
+            只需取消下方 <img> 标签的注释并填入图片路径，即可自动覆盖当前抽象背景：
+            <img src="./images/cover.jpg" alt="Boqiang Sun">
+          -->
+
+          <div class="visual-top">
+            <span>TOKYO · SCIENCE</span>
+            <span>GRID &amp; DYNAMICS</span>
+          </div>
+
+          <!-- 极简电力系统正弦同步波形 + 航迹矢量装饰 SVG -->
+          <div class="visual-svg-wrap">
+            <svg width="100%" height="110" viewBox="0 0 320 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 基准轴 -->
+              <line x1="16" y1="55" x2="304" y2="55" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 4" />
+              <!-- 阻尼振荡/系统动态波形 -->
+              <path d="M16 55 C 45 10, 75 10, 104 55 C 133 100, 163 100, 192 55 C 216 20, 240 20, 264 55 C 280 78, 292 78, 304 55" 
+                    stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M16 55 C 50 92, 85 92, 120 55 C 155 18, 190 18, 225 55 C 252 82, 278 82, 304 55" 
+                    stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- 节点圆点 -->
+              <circle cx="104" cy="55" r="4" fill="#ffffff" />
+              <circle cx="192" cy="55" r="4" fill="#38bdf8" />
+              <circle cx="264" cy="55" r="3.5" fill="#ffffff" />
+            </svg>
+          </div>
+
+          <div class="visual-bottom">
+            <span>Energy Function &amp; Convexity</span>
+            <span>50 / 60 Hz</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 研究业绩板块 (Publications) ==================== -->
+    <section id="publications" class="section">
+      <div class="section-header">
+        <h2 class="section-title">研究業績 / Publications</h2>
+        <span class="section-subtitle">Journal &amp; Conference Papers</span>
+      </div>
+
+      <!-- 1. 学術論文 (Journal Papers) -->
+      <div class="pub-category">
+        <div class="pub-cat-header">
+          <h3 class="pub-cat-title">学術論文</h3>
+          <span class="pub-cat-en">Journal Papers</span>
+        </div>
+
+        <span class="pub-group-label">&lt;主著 / First Author&gt;</span>
+        <ol class="pub-list">
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>孫博強</strong>, 矢柴裕雄, 小泉慈元, 石崎孝幸, 「エネルギー関数の凸性を用いたインバータ混在電力系統における定態安定性保証付き潮流計算」, <span class="pub-venue">計測自動制御学会論文集</span>, 第62巻, 第10号, 2026年10月.
+            <span class="pub-badge">2026</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>孫博強</strong>, 矢柴裕雄, 石崎孝幸, 「エネルギー関数に基づく無損失電力系統の電圧安定性解析」, <span class="pub-venue">電気学会論文誌B</span>.
+            <span class="pub-badge status">査読中</span>
+          </li>
+        </ol>
+
+        <span class="pub-group-label">&lt;共著 / Co-author&gt;</span>
+        <ol class="pub-list">
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            西野拓, 小泉慈元, <strong>孫博強</strong>, 石崎孝幸, 「エネルギー関数の凸性に基づく無損失電力系統の定態安定性解析」, <span class="pub-venue">計測自動制御学会論文集</span>, 第62巻, 第8号, 2026年8月.
+            <span class="pub-badge">2026</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            Takayuki ISHIZAKI, Jigen KOIZUMI, Hiroo YASHIBA, <strong>Boqiang SUN</strong>, "Voltage Stability Kernel: A Cofactor Theory of Voltage Stability in Lossy Power Systems", <span class="pub-venue">arXiv preprint arXiv:2607.02843</span>, 2026.
+            <span class="pub-badge">2026</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            B. Lee, <strong>B. Sun</strong>, K. Saito, K. Sawkey, T. Nishino and T. Ishizaki, "Energy Function-based Small-Signal Stability Constrained Optimal Power Flow Calculation: An Iterative Algorithm for Updating Bus Variables via Convex Optimization", <span class="pub-venue">IEEE Access</span>.
+            <span class="pub-badge status">投稿中</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- 2. 国際会議論文 (International Conferences) -->
+      <div class="pub-category">
+        <div class="pub-cat-header">
+          <h3 class="pub-cat-title">国際会議論文</h3>
+          <span class="pub-cat-en">International Conferences</span>
+        </div>
+
+        <span class="pub-group-label">&lt;主著 / First Author&gt;</span>
+        <ol class="pub-list">
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>Boqiang SUN</strong>, Hiroo YASHIBA, Jigen KOIZUMI, Takayuki ISHIZAKI, "Voltage Stability Analysis via Energy Functions: The Balance of Network Stiffness, Load Stress, and Voltage Source Support", <span class="pub-venue">The 65th IEEE Conference on Decision and Control (CDC 2026)</span>, Honolulu, Hawaii, USA, Dec. 2026.
+            <span class="pub-badge status">To appear</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>Boqiang SUN</strong>, Hiroo YASHIBA, Jigen KOIZUMI, Takayuki ISHIZAKI, "Small-Signal Stability Guaranteed Power Flow Calculation Based on Energy Function Convexity", <span class="pub-venue">The 23rd IFAC World Congress (IFAC WC 2026)</span>, Busan, Republic of Korea, Aug. 2026.
+            <span class="pub-badge">2026</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- 3. 国内会議論文 (Domestic Conferences) -->
+      <div class="pub-category">
+        <div class="pub-cat-header">
+          <h3 class="pub-cat-title">国内会議論文</h3>
+          <span class="pub-cat-en">Domestic Conferences</span>
+        </div>
+
+        <span class="pub-group-label">&lt;主著 / First Author&gt;</span>
+        <ol class="pub-list">
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>孫博強</strong>, 矢柴裕雄, 石崎孝幸, 「エネルギー関数に基づく無損失電力系統の電圧安定性解析」, <span class="pub-venue">令和8年電気学会電力・エネルギー部門大会</span>, 2026.
+            <span class="pub-badge">2026</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>孫博強</strong>, 石崎孝幸, 「送電網エネルギー関数を用いた凸最適化に基づく潮流計算法」, <span class="pub-venue">令和7年電気学会電力・エネルギー部門大会</span>, 2025.
+            <span class="pub-badge">2025</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>孫博強</strong>, 斎藤浩海, 「風力発電統合電力システムにおける周波数と電圧品質を向上させる火力発電出力の決定法」, <span class="pub-venue">令和3年電気学会全国大会</span>, 2021.
+            <span class="pub-badge">2021</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>孫博強</strong>, 斎藤浩海, 「風力発電大量連系時の周波数・電圧品質からみた最適な火力機出力配分に関する検討」, <span class="pub-venue">令和2年電気学会電力・エネルギー部門大会</span>, 2020.
+            <span class="pub-badge">2020</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            <strong>孫博強</strong>, 斎藤浩海, 関沼和浩, 「風力発電の大量導入が電力系統の周波数と潮流の変動に及ぼす影響」, <span class="pub-venue">令和2年電気学会全国大会</span> (現地開催中止のため論文集への掲載のみ), 2020.
+            <span class="pub-badge">2020</span>
+          </li>
+        </ol>
+
+        <span class="pub-group-label">&lt;共著 / Co-author&gt;</span>
+        <ol class="pub-list">
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            矢柴裕雄, <strong>孫博強</strong>, 石崎孝幸, 「エネルギー関数の凸性に基づく電圧安定性解析」, <span class="pub-venue">第13回制御部門マルチシンポジウム</span>, 2026.
+            <span class="pub-badge">2026</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            李炳和, <strong>孫博強</strong>, 齋藤空, ソケカインウウ, 石崎孝幸, 「エネルギー関数に基づく定態安定性制約付き最適潮流計算:母線変数の反復更新」, <span class="pub-venue">第68回自動制御連合講演会</span>, 2025.
+            <span class="pub-badge">2025</span>
+          </li>
+          <!-- 复制下方 <li> 块即可新增业绩 -->
+          <li class="pub-item">
+            矢柴裕雄, <strong>Boqiang Sun</strong>, 石崎孝幸, 「凸最適化による定態安定性保証付き電力潮流計算法」, <span class="pub-venue">第68回自動制御連合講演会</span>, 2025.
+            <span class="pub-badge">2025</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Boqiang Sun (孫 博強). Institute of Science Tokyo.</span>
+      <a href="#top" class="back-top">返回顶部 ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
